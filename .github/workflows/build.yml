@@ -25,6 +25,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Buat debug.keystore yang hilang
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+          ls -lh debug.keystore
       - name: Build APK
         run: |
           chmod +x gradlew
